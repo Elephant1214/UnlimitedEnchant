@@ -46,7 +46,7 @@ private fun UeConfig.warnBlacklisted() {
         .filter { (enchantments[it]?.maxLevel ?: 1) != 0 }
         .forEach {
             LOGGER.info(
-                "`${it.asString()}` is fully blacklisted but not disabled. " +
+                "`${it.asString()}` is blacklisted for all items but not disabled. " +
                     "Set its max-level to 0 to stop it from being obtained."
             )
         }

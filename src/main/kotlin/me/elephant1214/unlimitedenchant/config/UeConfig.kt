@@ -147,6 +147,10 @@ class UeConfig {
             blacklist[enchantment.key()] = level
         }
 
+        fun remove(enchantment: Keyed) {
+            blacklist.remove(enchantment.key())
+        }
+
         fun setPerItem(item: Keyed, enchantment: Keyed, level: Int) {
             perItem.getOrPut(item.key()) { mutableMapOf() }[enchantment.key()] = level
         }

@@ -74,7 +74,8 @@ modrinth {
         "26.1.1",
         "26.1.2",
         "26.2",
-        "26.3"
+        "26.3",
+        "26.4",
     )
     loaders.addAll("paper", "purpur")
     changelog.set(System.getenv("CHANGELOG").orEmpty())

@@ -4,7 +4,9 @@ import io.papermc.paper.command.brigadier.Commands
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents
 import me.elephant1214.unlimitedenchant.bootstrap.DisabledEnchantments
 import me.elephant1214.unlimitedenchant.bootstrap.VanillaValuesMap
+import me.elephant1214.unlimitedenchant.commands.blacklist
 import me.elephant1214.unlimitedenchant.commands.get
+import me.elephant1214.unlimitedenchant.commands.help
 import me.elephant1214.unlimitedenchant.commands.reload
 import me.elephant1214.unlimitedenchant.commands.set
 import me.elephant1214.unlimitedenchant.config.ConfigHolder
@@ -40,8 +42,10 @@ class UnlimitedEnchant(
                 requires { it.sender.hasPermission(UePermission.ADMIN) }
 
                 reload(this@UnlimitedEnchant)
+                help()
                 set(this@UnlimitedEnchant)
                 get(this@UnlimitedEnchant)
+                blacklist(this@UnlimitedEnchant)
             }
 
             commands.registrar().register(

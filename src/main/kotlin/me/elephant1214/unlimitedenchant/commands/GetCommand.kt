@@ -1,3 +1,5 @@
+@file:Suppress("UnstableApiUsage")
+
 package me.elephant1214.unlimitedenchant.commands
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
@@ -10,8 +12,8 @@ import org.bukkit.command.CommandSender
 import org.bukkit.enchantments.Enchantment
 
 private val NOT_CACHED_MESSAGE: String = """
-    <prefix> <red><key> was never cached. If you are sure this is a real
-    enchantment registered by the game, another plugin, or a datapack, please report this on
+    <prefix> <red><key> wasn't found in the vanilla value cache. If you are sure this is a real enchantment registered
+    by Minecraft, another plugin, or a datapack, <u>and was present at server start</u>, please report this on
     <github><red> or my <discord>.
 """.trimIndent().replace('\n', ' ')
 
@@ -23,16 +25,15 @@ private val INFO_MESSAGE = """
     <gray> Table cost: <min-base>-<max-base>, +<min-per-level>/+<max-per-level> per level
 """.trimIndent()
 
-@Suppress("UnstableApiUsage")
 fun LiteralArgumentBuilder<Source>.get(
     plugin: UnlimitedEnchant,
 ) = literal("get") {
     argument("enchantment", ArgumentTypes.resource(RegistryKey.ENCHANTMENT)) {
-        exec { ctx -> plugin.sendGetInfo(ctx.source.sender, ctx.arg("enchantment")) }
+        exec { ctx -> plugin.sendInformation(ctx.source.sender, ctx.arg("enchantment")) }
     }
 }
 
-private fun UnlimitedEnchant.sendGetInfo(sender: CommandSender, enchantment: Enchantment) {
+private fun UnlimitedEnchant.sendInformation(sender: CommandSender, enchantment: Enchantment) {
     val key = enchantment.adventureKey
     val name = Placeholder.component("name", enchantment.description())
     val asString = Placeholder.unparsed("key", key.asString())
