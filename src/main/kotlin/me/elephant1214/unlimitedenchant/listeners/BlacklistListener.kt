@@ -6,6 +6,7 @@ import io.papermc.paper.registry.RegistryKey
 import io.papermc.paper.registry.TypedKey
 import io.papermc.paper.registry.keys.tags.EnchantmentTagKeys
 import me.elephant1214.unlimitedenchant.allEnchantments
+import me.elephant1214.unlimitedenchant.config.BlacklistConfig
 import me.elephant1214.unlimitedenchant.config.UeConfig
 import me.elephant1214.unlimitedenchant.isEmptyBook
 import me.elephant1214.unlimitedenchant.isNullOrEmpty
@@ -34,10 +35,10 @@ class BlacklistListener(private val config: () -> UeConfig) : Listener {
     /**
      * Read settings through the [config] supplier every call so that they're always latest
      */
-    private val settings: UeConfig.Blacklist
+    private val settings: BlacklistConfig
         get() = config().blacklist
 
-    private fun enabled(group: UeConfig.Blacklist.Enforcement.() -> Boolean): Boolean =
+    private fun enabled(group: BlacklistConfig.Enforcement.() -> Boolean): Boolean =
         settings.active && settings.enforcement.group()
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -104,14 +105,14 @@ class BlacklistListener(private val config: () -> UeConfig) : Listener {
     }
 
     private fun checkUse(stack: ItemStack, remove: () -> Unit): Boolean =
-        !stack.isNullOrEmpty && stack.enforce(remove)
+        !stack.isNullOrEmpty() && stack.enforce(remove)
 
     /**
      * Caps any of the [merchant]'s trades that sell items with blacklisted enchantments. Trades with no blacklisted
      * enchantments are never touched.
      *
      * Enchanted books are lowered to their cap and repriced for the new level. Books whose enchantment can't stay are
-     * rerolled to a different enchantment if [UeConfig.Blacklist.rerollTrades] is enabled, and removed otherwise.
+     * rerolled to a different enchantment if [BlacklistConfig.rerollTrades] is enabled, and removed otherwise.
      * Other items are lowered to their cap and keep their price.
      *
      * @return `true` if any trades were changed
@@ -232,7 +233,7 @@ class BlacklistListener(private val config: () -> UeConfig) : Listener {
     private fun MerchantRecipe.capped(): MerchantRecipe? {
         val result = result.clone()
         result.enforceCaps()
-        if (result.isEmptyBook) return null
+        if (result.isEmptyBook()) return null
 
         return withResult(result)
     }
@@ -256,7 +257,7 @@ class BlacklistListener(private val config: () -> UeConfig) : Listener {
      */
     private fun ItemStack.enforce(remove: () -> Unit): Boolean {
         if (!enforceCaps()) return false
-        if (isEmptyBook) remove()
+        if (isEmptyBook()) remove()
         return true
     }
 
@@ -306,7 +307,7 @@ class BlacklistListener(private val config: () -> UeConfig) : Listener {
     /**
      * Gets the configured level cap for the [enchantment] on this [item] type.
      */
-    private fun UeConfig.Blacklist.capFor(item: Key, enchantment: Key): Int? {
+    private fun BlacklistConfig.capFor(item: Key, enchantment: Key): Int? {
         if (enabled) blacklist[enchantment]?.let { return it }
         if (perItemEnabled) return perItem[item]?.get(enchantment)
         return null

@@ -18,7 +18,7 @@ private val NOT_CACHED_MESSAGE: String = """
 """.trimIndent().replace('\n', ' ')
 
 private val INFO_MESSAGE = """
-    <prefix> <white><name></white> <dark_gray>(<key>)</dark_gray>
+    <prefix> <white><enchantment></white> <dark_gray>(<key>)</dark_gray>
     <gray> Max level: <level>
     <gray> Weight: <weight>
     <gray> Anvil cost: <anvil>
@@ -35,9 +35,8 @@ fun LiteralArgumentBuilder<Source>.get(
 
 private fun UnlimitedEnchant.sendInformation(sender: CommandSender, enchantment: Enchantment) {
     val key = enchantment.adventureKey
-    val name = Placeholder.component("name", enchantment.description())
     val asString = Placeholder.unparsed("key", key.asString())
-    val vanilla = vanillaValues[enchantment.adventureKey] ?: fail(
+    val vanilla = vanillaValues[key] ?: fail(
         NOT_CACHED_MESSAGE,
         PLUGIN_PREFIX,
         asString,
@@ -45,22 +44,22 @@ private fun UnlimitedEnchant.sendInformation(sender: CommandSender, enchantment:
         DISCORD_INVITE,
     )
 
-    val pending = config.enchantments[key]
+    val configured = config.getOptions(enchantment)
     val activeLevel = if (key in disabled) 0 else enchantment.maxLevel
     val min = enchantment.activeMinCost()
     val max = enchantment.activeMaxCost()
     sender.sendRichMessage(
         INFO_MESSAGE,
         PLUGIN_PREFIX,
-        name,
+        enchantment.placeholder(),
         asString,
-        valueText("weight", enchantment.weight, vanilla.weight, pending?.weight),
-        valueText("level", activeLevel, vanilla.maxLevel, pending?.maxLevel, ::levelText),
-        valueText("anvil", enchantment.anvilCost, vanilla.anvilCost, pending?.anvilCost),
-        valueText("min-base", min.base, vanilla.minCost.base, pending?.minCost?.base),
-        valueText("min-per-level", min.perLevel, vanilla.minCost.perLevel, pending?.minCost?.perLevel),
-        valueText("max-base", max.base, vanilla.maxCost.base, pending?.maxCost?.base),
-        valueText("max-per-level", max.perLevel, vanilla.maxCost.perLevel, pending?.maxCost?.perLevel),
+        valueText("weight", enchantment.weight, vanilla.weight, configured?.weight),
+        valueText("level", activeLevel, vanilla.maxLevel, configured?.maxLevel, ::levelText),
+        valueText("anvil", enchantment.anvilCost, vanilla.anvilCost, configured?.anvilCost),
+        valueText("min-base", min.base, vanilla.minCost.base, configured?.minCost?.base),
+        valueText("min-per-level", min.perLevel, vanilla.minCost.perLevel, configured?.minCost?.perLevel),
+        valueText("max-base", max.base, vanilla.maxCost.base, configured?.maxCost?.base),
+        valueText("max-per-level", max.perLevel, vanilla.maxCost.perLevel, configured?.maxCost?.perLevel),
     )
 }
 
@@ -68,7 +67,7 @@ private fun valueText(
     name: String,
     active: Int,
     vanilla: Int,
-    pending: Int?,
+    configured: Int?,
     format: (Int) -> String = Int::toString,
 ): TagResolver.Single = Placeholder.parsed(
     name,
@@ -78,7 +77,7 @@ private fun valueText(
         } else {
             append("<yellow>${format(active)}</yellow> <dark_gray>(vanilla: ${format(vanilla)})</dark_gray>")
         }
-        if (pending != null && pending != active) append(" <gold>→ ${format(pending)} after restart</gold>")
+        if (configured != null && configured != active) append(" <gold>→ ${format(configured)} after restart</gold>")
     },
 )
 

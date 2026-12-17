@@ -3,9 +3,12 @@ kotlin = "2.4.0"
 paperweight = "2.0.0-beta.21"
 run-task = "3.1.0"
 minotaur = "2.+"
+configurate = "4.2.0"
 
 [libraries]
 kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
+configurate-core = { group = "org.spongepowered", name = "configurate-core", version.ref = "configurate" }
+configurate-yaml = { group = "org.spongepowered", name = "configurate-yaml", version.ref = "configurate" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
@@ -15,3 +18,4 @@ minotair = { id = "com.modrinth.minotaur", version.ref = "minotaur" }
 
 [bundles]
 kotlin = ["kotlin-stdlib"]
+configurate = ["configurate-core", "configurate-yaml"]

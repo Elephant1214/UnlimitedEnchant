@@ -25,10 +25,11 @@ private fun UeConfig.warnUnknownKeys() {
     val enchantmentRegistry = access.getRegistry(RegistryKey.ENCHANTMENT)
     val itemRegistry = access.getRegistry(RegistryKey.ITEM)
 
+    val perItem = blacklist.perItem
     warn("enchantments", enchantments.keys, enchantmentRegistry, "enchantment")
     warn("blacklist.blacklist", blacklist.blacklist.keys, enchantmentRegistry, "enchantment")
-    warn("blacklist.per-item", blacklist.perItem.keys, itemRegistry, "item")
-    blacklist.perItem.forEach { (item, caps) ->
+    warn("blacklist.per-item", perItem.keys, itemRegistry, "item")
+    perItem.forEach { (item, caps) ->
         warn("blacklist.per-item.${item.asString()}", caps.keys, enchantmentRegistry, "enchantment")
     }
 }

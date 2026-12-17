@@ -16,6 +16,7 @@ public class UeLoader implements PluginLoader {
         resolver.addRepository(new RemoteRepository.Builder("central", "default", MAVEN_CENTRAL_DEFAULT_MIRROR).build());
 
         VersionCatalog.KOTLIN.forEach(resolver::addDependency);
+        VersionCatalog.CONFIGURATE.forEach(resolver::addDependency);
 
         classpathBuilder.addLibrary(resolver);
     }

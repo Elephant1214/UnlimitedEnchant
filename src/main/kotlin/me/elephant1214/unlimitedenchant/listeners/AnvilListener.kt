@@ -71,7 +71,7 @@ class AnvilListener(private val config: () -> UeConfig) : Listener {
     fun onPrepareAnvil(event: PrepareAnvilEvent) {
         val view = event.view
         val player = view.takePlayer() ?: return
-        if (event.result.isNullOrEmpty) return
+        if (event.result.isNullOrEmpty()) return
 
         if (player.hasPermission(UePermission.ANVIL_FREE)) {
             view.repairCost = 0
@@ -79,7 +79,7 @@ class AnvilListener(private val config: () -> UeConfig) : Listener {
         }
 
         val config = config()
-        if (config.anvil.rename.fixedCost && view.topInventory.secondItem.isNullOrEmpty) {
+        if (config.anvil.rename.fixedCost && view.topInventory.secondItem.isNullOrEmpty()) {
             view.repairCost = config.anvil.rename.cost
         }
 

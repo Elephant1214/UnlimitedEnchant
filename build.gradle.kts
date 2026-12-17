@@ -18,12 +18,13 @@ repositories {
 
 dependencies {
     paperweight.paperDevBundle("1.21.4-R0.1-SNAPSHOT") // 26.3.build.237-stable
+    compileOnly(libs.bundles.configurate)
 }
 
 pluginLoaderCatalog {
     packageName = "me.elephant1214.unlimitedenchant.bootstrap"
     className = "VersionCatalog"
-    bundles = setOf("kotlin")
+    bundles = setOf("kotlin", "configurate")
 }
 
 val targetJavaVersion = JavaVersion.VERSION_21
@@ -48,7 +49,7 @@ tasks {
     }
 
     runServer {
-        minecraftVersion("26.3")
+        minecraftVersion("26.4")
         dependsOn(jar)
         javaLauncher.set(project.javaToolchains.launcherFor {
             languageVersion.set(JavaLanguageVersion.of(25))

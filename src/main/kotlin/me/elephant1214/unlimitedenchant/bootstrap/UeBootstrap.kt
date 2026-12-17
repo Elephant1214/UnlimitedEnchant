@@ -13,6 +13,7 @@ import io.papermc.paper.registry.event.RegistryEvents
 import me.elephant1214.unlimitedenchant.UnlimitedEnchant
 import me.elephant1214.unlimitedenchant.adventureKey
 import me.elephant1214.unlimitedenchant.config.ConfigLoader
+import me.elephant1214.unlimitedenchant.config.EnchantmentOptions
 import me.elephant1214.unlimitedenchant.config.LevelCost
 import me.elephant1214.unlimitedenchant.config.UeConfig
 import net.kyori.adventure.key.Key
@@ -48,31 +49,28 @@ class UeBootstrap : PluginBootstrap {
 
     private fun registerEnchantmentHandlers(ctx: BootstrapContext) {
         ctx.lifecycleManager.registerEventHandler(RegistryEvents.ENCHANTMENT.entryAdd().newHandler { event ->
-            vanillaValues[event.adventureKey] = VanillaValues(
-                weight = event.builder().weight(),
-                maxLevel = event.builder().maxLevel(),
-                anvilCost = event.builder().anvilCost(),
-                minCost = LevelCost.of(event.builder().minimumCost()),
-                maxCost = LevelCost.of(event.builder().maximumCost()),
-            )
+            val builder = event.builder()
+            val key = event.adventureKey
+            val vanilla = VanillaValues(
+                weight = builder.weight(),
+                maxLevel = builder.maxLevel(),
+                anvilCost = builder.anvilCost(),
+                minCost = LevelCost.of(builder.minimumCost()),
+                maxCost = LevelCost.of(builder.maximumCost()),
+            ).also { vanillaValues[key] = it }
 
-            val settings = computeSettings(event.adventureKey, event.builder())
-
-            // `maxLevel` is never null after `computeSettings`
-            if (settings.maxLevel!! > 0) {
-                event.builder().maxLevel(settings.maxLevel!!)
-            } else {
-                disabled.add(event.key())
+            // Fill in missing values from vanilla
+            val settings = config.updateOptions(key) {
+                copy(maxLevel = maxLevel ?: vanilla.maxLevel)
             }
 
-            settings.weight?.let { event.builder().weight(it) }
-            settings.anvilCost?.let { event.builder().anvilCost(it) }
-            settings.minCost?.let {
-                event.builder().minimumCost(EnchantmentRegistryEntry.EnchantmentCost.of(it.base, it.perLevel))
-            }
-            settings.maxCost?.let {
-                event.builder().maximumCost(EnchantmentRegistryEntry.EnchantmentCost.of(it.base, it.perLevel))
-            }
+            val maxLevel = settings.maxLevel ?: vanilla.maxLevel
+            if (maxLevel > 0) builder.maxLevel(maxLevel) else disabled.add(event.key())
+
+            settings.weight?.let(builder::weight)
+            settings.anvilCost?.let(builder::anvilCost)
+            settings.minCost?.let { builder.minimumCost(it.toEnchantmentCost()) }
+            settings.maxCost?.let { builder.maximumCost(it.toEnchantmentCost()) }
         })
 
         ctx.lifecycleManager.registerEventHandler(LifecycleEvents.TAGS.postFlatten(RegistryKey.ENCHANTMENT)) { event ->
@@ -90,14 +88,14 @@ class UeBootstrap : PluginBootstrap {
     }
 
     /**
-     * Fills the [UeConfig.EnchantmentOptions.maxLevel] if it's currently missing.
+     * Fills the [EnchantmentOptions.maxLevel] if it's currently missing.
      *
      * @param key The namespaced key for the enchantment
      * @param builder The registry entry builder for the enchantment
      */
-    private fun computeSettings(key: Key, builder: EnchantmentRegistryEntry.Builder): UeConfig.EnchantmentOptions {
-        val configured = config.enchantments.getOrPut(key) { UeConfig.EnchantmentOptions() }
-        if (configured.maxLevel == null) configured.maxLevel = builder.maxLevel()
+    private fun computeSettings(key: Key, builder: EnchantmentRegistryEntry.Builder): EnchantmentOptions {
+        config.updateOptions(key) { if (maxLevel == null) copy(maxLevel = builder.maxLevel()) else this }
+        val configured = config.getOptions(key)!!
         return configured
     }
 }
