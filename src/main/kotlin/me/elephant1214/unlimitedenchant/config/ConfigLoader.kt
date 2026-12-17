@@ -115,7 +115,8 @@ class ConfigLoader(private val dataDir: Path) {
                                 when {
                                     value.isMap -> entry.from(value)
                                     value.getInt(-1) >= 0 -> entry.node("max-level").raw(value.raw())
-                                    // Negative or invalid levels defaulted to vanilla before, so skip them and let bootstrap fill in vanilla
+                                    // Negative or invalid levels defaulted to vanilla before, skip them and let
+                                    // bootstrap fill in vanilla values
                                     else -> {}
                                 }
                             }

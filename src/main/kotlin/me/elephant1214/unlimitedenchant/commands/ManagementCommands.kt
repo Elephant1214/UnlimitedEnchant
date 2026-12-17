@@ -36,12 +36,24 @@ private val HELP_ENTRIES = listOf(
         "/ue set",
         "<enchantment> <option> <value>",
         "Configure an enchantment",
-        "level|maxLevel <0-255>\nweight <1-1024>\nanvilCost <0-1024>\nminCost|maxCost <base> <perLevel>",
+        "<level> or maxLevel <0-255>\nweight <1-1024>\nanvilCost <0-1024>\nminCost|maxCost <base> <perLevel>",
     ),
     HelpEntry("/ue blacklist set", "<enchantment> (all|<maxLevel>)", "Cap or block an enchantment"),
-    HelpEntry("/ue blacklist remove", "<enchantment>", "Remove an enchantment from the blacklist"),
-    HelpEntry("/ue blacklist enable", "", "Turn the blacklist on"),
-    HelpEntry("/ue blacklist disable", "", "Turn the blacklist off"),
+    HelpEntry("/ue blacklist remove", "<enchantment>", "Remove an enchantment from the global blacklist"),
+    HelpEntry("/ue blacklist enable", "", "Turn the global blacklist on"),
+    HelpEntry("/ue blacklist disable", "", "Turn the global blacklist off"),
+    HelpEntry(
+        "/ue blacklist item set",
+        "<itemType> <enchantment> (all|<maxLevel>)",
+        "Cap or block an enchantment on an item type",
+    ),
+    HelpEntry(
+        "/ue blacklist item remove",
+        "<itemType> <enchantment>",
+        "Remove an enchantment's cap from an item type",
+    ),
+    HelpEntry("/ue blacklist item enable", "", "Turn the per-item blacklist on"),
+    HelpEntry("/ue blacklist item disable", "", "Turn the per-item blacklist off"),
     HelpEntry("/ue reload", "", "Reload the config"),
 )
 

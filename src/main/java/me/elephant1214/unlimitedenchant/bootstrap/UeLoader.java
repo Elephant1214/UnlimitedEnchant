@@ -13,7 +13,8 @@ public class UeLoader implements PluginLoader {
     @Override
     public void classloader(@NotNull PluginClasspathBuilder classpathBuilder) {
         MavenLibraryResolver resolver = new MavenLibraryResolver();
-        resolver.addRepository(new RemoteRepository.Builder("central", "default", MAVEN_CENTRAL_DEFAULT_MIRROR).build());
+        var paperMirror = new RemoteRepository.Builder("central", "default", MAVEN_CENTRAL_DEFAULT_MIRROR).build();
+        resolver.addRepository(paperMirror);
 
         VersionCatalog.KOTLIN.forEach(resolver::addDependency);
         VersionCatalog.CONFIGURATE.forEach(resolver::addDependency);

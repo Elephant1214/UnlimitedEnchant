@@ -18,10 +18,7 @@ class BlacklistConfig {
      * A cap of `0` blacklists the enchantment entirely.
      */
     @Setting("blacklist")
-    private var _blacklist: MutableMap<Key, Int> = mutableMapOf(
-        Key.key("aqua_affinity") to 0,
-        Key.key("bane_of_arthropods") to 3,
-    )
+    private var _blacklist: MutableMap<Key, Int> = mutableMapOf()
     val blacklist: Map<Key, Int>
         get() = _blacklist
 
@@ -31,10 +28,7 @@ class BlacklistConfig {
      * Per-item caps. Item type to (enchantment to cap). Uses the same cap rules as [blacklist].
      */
     @Setting("per-item")
-    private var _perItem: MutableMap<Key, MutableMap<Key, Int>> = mutableMapOf(
-        Key.key("diamond_sword") to mutableMapOf(Key.key("mending") to 0),
-        Key.key("wooden_shovel") to mutableMapOf(Key.key("efficiency") to 3),
-    )
+    private var _perItem: MutableMap<Key, MutableMap<Key, Int>> = mutableMapOf()
     val perItem: Map<Key, Map<Key, Int>>
         get() = _perItem
 

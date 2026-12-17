@@ -14,7 +14,9 @@ data pack.
 ## Features
 
 - Increase or decrease the maximum level, or disable, any registered enchantment
+- Change how common an enchantment is, its anvil cost, and its enchanting table costs
 - New enchantments from plugins and data packs are added to the config automatically
+- Blacklist enchantment levels globally or per item, fixing items players already have and automatically adjusting villager trades
 - Change the maximum price for an operation in the anvil
 - Make renames always cost the same regardless of how many times an item has been modified (including making it free)
 - `/ue` commands for in-game configuration (enchantment changes require a restart to apply)
@@ -23,18 +25,19 @@ data pack.
 
 1. Put the jar in `plugins/` and start the server.
 2. Edit `plugins/UnlimitedEnchant/config.yml`.
-3. **Restart** the server.
+3. Restart the server.
 
-> **⚠ Do not use `/reload` or PlugMan.** Enchantment levels are applied while the server starts up. This is due to how
-> the game works and a full restart is the only way to apply changes.
+> **⚠ Do not use `/reload` or PlugMan.** Enchantment changes are applied while the server boots. This is due to how
+> the game works and a full restart is the only way to apply them. Anvil and blacklist settings can be reloaded at any time with
+> [`/ue reload`](https://elephant1214.github.io/UnlimitedEnchant/commands.html#ue-reload).
 
 ## Documentation
 
-Full config reference, commands, and permissions: **https://elephant1214.github.io/UnlimitedEnchant/**
+Full config reference, commands, and permissions: https://elephant1214.github.io/UnlimitedEnchant/
 
 ## Compatibility
 
-Paper and Purpur, 1.21.4 – 26.3. Requires Java 21+.
+Paper and Purpur, 1.21.4 - 26.4. Requires Java 21, 25 for 26.1 and newer.
 
 ## Support
 

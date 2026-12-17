@@ -168,7 +168,8 @@ private fun setBlacklist(configHolder: ConfigHolder, sender: CommandSender, ench
     if (!config.blacklist.enabled) {
         sender.sendRichMessage(
             "<prefix> <#CCCCCC>The enchantment blacklist is <red><bold>disabled</bold></red>. This won't take effect " +
-                "until you run <click:suggest_command:/ue blacklist enable><white>/ue blacklist enable</white></click>.",
+                "until you run <click:suggest_command:/ue blacklist enable>" +
+                "<white>/ue blacklist enable</white></click>.",
             PLUGIN_PREFIX,
         )
     }
