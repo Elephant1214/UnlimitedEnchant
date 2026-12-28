@@ -1,4 +1,9 @@
-// Keep the pixel-art logo sharp when it's scaled down
+// Square logo beside the site name instead of replacing it
 .site-logo {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: 0.75rem;
+  // Keep the pixel-art logo sharp when it's scaled down
   image-rendering: pixelated;
 }
