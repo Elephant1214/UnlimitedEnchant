@@ -1,5 +1,6 @@
 ---
 title: Commands & Permissions
+nav_order: 3
 ---
 
 # Commands & Permissions
