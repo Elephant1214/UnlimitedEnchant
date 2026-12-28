@@ -2,5 +2,6 @@ title: Unlimited Enchant
 description: Change the maximum level of any enchantment on your Paper-based Minecraft server.
 remote_theme: just-the-docs/just-the-docs
 color_scheme: dark
+logo: /assets/images/icon.png
 plugins:
   - jekyll-remote-theme
